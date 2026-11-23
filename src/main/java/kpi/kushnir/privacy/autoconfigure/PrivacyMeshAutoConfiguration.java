@@ -1,9 +1,6 @@
 package kpi.kushnir.privacy.autoconfigure;
 
-import kpi.kushnir.privacy.crypto.CryptoShreddingConverterInjector;
-import kpi.kushnir.privacy.crypto.EncryptionUtils;
-import kpi.kushnir.privacy.crypto.KmsClient;
-import kpi.kushnir.privacy.crypto.LocalInMemoryKmsClient;
+import kpi.kushnir.privacy.crypto.*;
 import kpi.kushnir.privacy.neo4j.UserIdentityRepository;
 import kpi.kushnir.privacy.security.PseudonymResolver;
 import kpi.kushnir.privacy.security.DynamicPseudonymizationFilter;
@@ -80,6 +77,7 @@ public class PrivacyMeshAutoConfiguration {
 
     @Bean
     public CryptoShreddingConverterInjector cryptoShreddingConverterInjector(KmsClient kmsClient, EncryptionUtils encryptionUtils) {
+        PrivacyMeshEntityListener.setDependencies(kmsClient, encryptionUtils);
         return new CryptoShreddingConverterInjector(kmsClient, encryptionUtils);
     }
 }

@@ -50,6 +50,11 @@ public class PseudonymResolver {
         return new PseudonymizedAuthentication(pseudonym, token, authorities);
     }
 
+    public String resolvePeerPseudonym(String foreignPseudonym, String targetContext) {
+        return repository.translatePseudonymToContext(foreignPseudonym, targetContext)
+                .orElse(foreignPseudonym);
+    }
+
     private Collection<GrantedAuthority> extractAuthorities(Jwt jwt) {
         List<String> roles = jwt.getClaimAsStringList("roles");
         if (roles == null || roles.isEmpty()) {
@@ -78,7 +83,8 @@ public class PseudonymResolver {
 
     private String generateAndSaveNewPseudonym(String realUserId, String contextName) {
         UserIdentityNode userNode = repository.findById(realUserId)
-                .orElse(new UserIdentityNode(realUserId));
+                .orElseThrow(() -> new AccessDeniedException(
+                        "Access Denied: User identity not found in Graph Vault. The account may have been deleted."));
 
         String newPseudonym = UUID.randomUUID().toString();
         PseudonymNode pseudonymNode = new PseudonymNode(newPseudonym);

@@ -10,11 +10,11 @@ public class SecurityContextHelper {
      * Gets the current user's pseudonym from the SecurityContext.
      * @return pseudonym (UUID) or throws an exception if the request is unauthorized.
      */
-    public static Optional<String> getCurrentUserPseudonym() {
+    public static String getCurrentUserPseudonym() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth instanceof PseudonymizedAuthentication pseudonymizedAuth) {
-            return Optional.ofNullable((String) pseudonymizedAuth.getPrincipal());
+            return (String) pseudonymizedAuth.getPrincipal();
         }
-        return Optional.empty();
+        throw new IllegalStateException("Security context does not contain a pseudonymized authentication.");
     }
 }

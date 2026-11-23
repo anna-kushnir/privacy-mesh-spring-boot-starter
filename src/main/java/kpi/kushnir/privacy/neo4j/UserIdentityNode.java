@@ -15,11 +15,12 @@ import java.util.Set;
 public class UserIdentityNode {
 
     @Id
-    private final String realUserId;
+    private String realUserId;
 
     @Relationship(type = "HAS_PSEUDONYM", direction = Relationship.Direction.OUTGOING)
-    private final Set<ContextPseudonymRelation> pseudonyms = new HashSet<>();
+    private Set<ContextPseudonymRelation> pseudonyms = new HashSet<>();
 
+    public UserIdentityNode() {}
     public UserIdentityNode(String realUserId) {
         this.realUserId = realUserId;
     }
@@ -27,11 +28,20 @@ public class UserIdentityNode {
     public String getRealUserId() {
         return realUserId;
     }
+    public void setRealUserId(String realUserId) {
+        this.realUserId = realUserId;
+    }
     public Set<ContextPseudonymRelation> getPseudonyms() {
         return pseudonyms;
     }
+    public void setPseudonyms(Set<ContextPseudonymRelation> pseudonyms) {
+        this.pseudonyms = pseudonyms;
+    }
 
     public void addPseudonym(ContextPseudonymRelation relation) {
+        if (pseudonyms == null) {
+            pseudonyms = new HashSet<>();
+        }
         pseudonyms.add(relation);
     }
 }

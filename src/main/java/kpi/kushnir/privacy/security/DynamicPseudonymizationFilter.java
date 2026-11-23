@@ -24,6 +24,7 @@ public class DynamicPseudonymizationFilter extends OncePerRequestFilter {
         this.applicationName = applicationName;
     }
 
+    // TODO: delete this method ? or move this responsibility
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
@@ -38,7 +39,7 @@ public class DynamicPseudonymizationFilter extends OncePerRequestFilter {
         String dpopProof = request.getHeader("DPoP");
         String authHeader = request.getHeader("Authorization");
 
-        if (authHeader != null && (authHeader.startsWith("DPoP ") || authHeader.startsWith("Bearer "))) {
+        if (authHeader != null && (authHeader.startsWith("DPoP "))) {
             String token = authHeader.substring(authHeader.indexOf(" ") + 1);
 
             try {
@@ -62,7 +63,7 @@ public class DynamicPseudonymizationFilter extends OncePerRequestFilter {
         try {
             filterChain.doFilter(request, response);
         } finally {
-            SecurityContextHolder.clearContext();
+//            SecurityContextHolder.clearContext();
         }
     }
 }

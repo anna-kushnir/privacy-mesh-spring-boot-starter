@@ -11,13 +11,17 @@ import org.springframework.data.neo4j.core.schema.Node;
 public class PseudonymNode {
 
     @Id
-    private final String pseudonymValue;
+    private String pseudonymValue;
 
+    public PseudonymNode() {}
     public PseudonymNode(String pseudonymValue) {
         this.pseudonymValue = pseudonymValue;
     }
 
     public String getPseudonymValue() {
         return pseudonymValue;
+    }
+    public void setPseudonymValue(String pseudonymValue) {
+        this.pseudonymValue = pseudonymValue;
     }
 }

@@ -20,6 +20,12 @@ public interface UserIdentityRepository extends Neo4jRepository<UserIdentityNode
     Optional<String> findPseudonymValueByContext(String realUserId, String contextName);
 
     /**
+     * Translate pseudonym from one microservice to the current context without exposing realUserId to business logic.
+     */
+    @Query("MATCH (p1:Pseudonym {pseudonymValue: $foreignPseudonym})<-[:HAS_PSEUDONYM]-(u:UserIdentity)-[:HAS_PSEUDONYM {contextName: $targetContext}]->(p2:Pseudonym) RETURN p2.pseudonymValue")
+    Optional<String> translatePseudonymToContext(String foreignPseudonym, String targetContext);
+
+    /**
      * GDPR Article 17: Deleting a user and all his pseudonyms.
      */
     @Query("MATCH (u:UserIdentity {realUserId: $realUserId}) DETACH DELETE u")
