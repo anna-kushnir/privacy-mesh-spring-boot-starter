@@ -38,7 +38,8 @@ public class RiskBasedMfaEnforcer {
                 break;
 
             case MEDIUM:
-                if (!amrClaims.contains("otp") && !amrClaims.contains("webauthn")) {
+                if (!amrClaims.contains("otp") && !amrClaims.contains("email_otp")
+                        && !amrClaims.contains("totp") && !amrClaims.contains("webauthn")) {
                     throw new AccessDeniedException("Medium-risk context requires at least TOTP (Authenticator App).");
                 }
                 break;

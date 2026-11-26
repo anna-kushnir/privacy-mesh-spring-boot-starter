@@ -4,6 +4,7 @@ import org.springframework.data.neo4j.repository.query.Query;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -26,7 +27,13 @@ public interface UserIdentityRepository extends Neo4jRepository<UserIdentityNode
     Optional<String> translatePseudonymToContext(String foreignPseudonym, String targetContext);
 
     /**
-     * GDPR Article 17: Deleting a user and all his pseudonyms.
+     * Find all pseudonyms by realUserId.
+     */
+    @Query("MATCH (u:UserIdentity {realUserId: $realUserId})-[:HAS_PSEUDONYM]->(p:Pseudonym) RETURN p.pseudonymValue")
+    List<String> findAllPseudonymsByRealUserId(String realUserId);
+
+    /**
+     * GDPR Article 17: Deleting a user and all his connections with pseudonyms.
      */
     @Query("MATCH (u:UserIdentity {realUserId: $realUserId}) DETACH DELETE u")
     void permanentlyEraseUserIdentity(String realUserId);
